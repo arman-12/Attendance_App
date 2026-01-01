@@ -1,18 +1,18 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { loadData } from '../utils/storage';
 
 // Import screens
-import SetupScreen from '../screens/SetupScreen';
-import HomeScreen from '../screens/HomeScreen';
-import CreateCourseScreen from '../screens/CreateCourseScreen';
-import StudentNameEntryScreen from '../screens/StudentNameEntryScreen';
-import CourseDetailsScreen from '../screens/CourseDetailsScreen';
-import TakeAttendanceScreen from '../screens/TakeAttendanceScreen';
 import AttendanceHistoryScreen from '../screens/AttendanceHistoryScreen';
+import CourseDetailsScreen from '../screens/CourseDetailsScreen';
+import CreateCourseScreen from '../screens/CreateCourseScreen';
 import GenerateReportScreen from '../screens/GenerateReportScreen';
+import HomeScreen from '../screens/HomeScreen';
+import SetupScreen from '../screens/SetupScreen';
+import StudentNameEntryScreen from '../screens/StudentNameEntryScreen';
+import TakeAttendanceScreen from '../screens/TakeAttendanceScreen';
 
 const Stack = createNativeStackNavigator();
 
