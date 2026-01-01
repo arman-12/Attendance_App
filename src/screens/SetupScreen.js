@@ -1,0 +1,32 @@
+import { useState } from 'react';
+import { Button, Text, TextInput, View } from 'react-native';
+import { saveData } from '../utils/storage';
+
+const SetupScreen = ({ navigation }) => {
+  const [teacherName, setTeacherName] = useState('');
+  const [university, setUniversity] = useState('');
+  const [faculty, setFaculty] = useState('');
+  const [department, setDepartment] = useState('');
+
+  const handleSave = async () => {
+    const user = { teacherName, university, faculty, department };
+    await saveData('user', user);
+    navigation.navigate('Home');
+  };
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Text>টিচারের নাম:</Text>
+      <TextInput value={teacherName} onChangeText={setTeacherName} />
+      <Text>ইউনিভার্সিটির নাম:</Text>
+      <TextInput value={university} onChangeText={setUniversity} />
+      <Text>ফ্যাকাল্টি (অপশনাল):</Text>
+      <TextInput value={faculty} onChangeText={setFaculty} />
+      <Text>ডিপার্টমেন্ট (অপশনাল):</Text>
+      <TextInput value={department} onChangeText={setDepartment} />
+      <Button title="সেভ করুন" onPress={handleSave} />
+    </View>
+  );
+};
+
+export default SetupScreen;
