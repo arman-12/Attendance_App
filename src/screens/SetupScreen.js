@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Alert, Button, Text, TextInput, View } from 'react-native';
 import { saveData } from '../utils/storage';
 
 const SetupScreen = ({ navigation }) => {
@@ -9,9 +9,23 @@ const SetupScreen = ({ navigation }) => {
   const [department, setDepartment] = useState('');
 
   const handleSave = async () => {
-    const user = { teacherName, university, faculty, department };
-    await saveData('user', user);
-    navigation.navigate('Home');
+    if (!teacherName.trim()) {
+      Alert.alert('ত্রুটি', 'টিচারের নাম প্রয়োজন');
+      return;
+    }
+    if (!university.trim()) {
+      Alert.alert('ত্রুটি', 'ইউনিভার্সিটির নাম প্রয়োজন');
+      return;
+    }
+    
+    try {
+      const user = { teacherName, university, faculty, department };
+      await saveData('user', user);
+      await saveData('setupData', { completed: true });
+      Alert.alert('সফল', 'সেটআপ সম্পন্ন হয়েছে');
+    } catch (error) {
+      Alert.alert('ত্রুটি', 'সংরক্ষণ ব্যর্থ: ' + error.message);
+    }
   };
 
   return (

@@ -13,6 +13,7 @@ import HomeScreen from '../screens/HomeScreen';
 import SetupScreen from '../screens/SetupScreen';
 import StudentNameEntryScreen from '../screens/StudentNameEntryScreen';
 import TakeAttendanceScreen from '../screens/TakeAttendanceScreen';
+import ViewAttendanceScreen from '../screens/ViewAttendanceScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -25,6 +26,10 @@ export default function RootNavigator() {
       setIsSetupComplete(!!setupData);
     };
     checkSetup();
+
+    // Set up an interval to check setup status periodically
+    const interval = setInterval(checkSetup, 1000);
+    return () => clearInterval(interval);
   }, []);
 
   if (isSetupComplete === null) {
@@ -86,6 +91,11 @@ export default function RootNavigator() {
               name="AttendanceHistory"
               component={AttendanceHistoryScreen}
               options={{ headerTitle: 'অ্যাটেন্ডেন্স ইতিহাস' }}
+            />
+            <Stack.Screen
+              name="ViewAttendance"
+              component={ViewAttendanceScreen}
+              options={{ headerTitle: 'অ্যাটেন্ডেন্স রেকর্ড' }}
             />
             <Stack.Screen
               name="GenerateReport"

@@ -40,7 +40,7 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const renderStudent = ({ item }) => (
+  const renderStudent = ({ item, index }) => (
     <View style={{ flexDirection: 'row', padding: 10 }}>
       <Text>{item.roll} - {item.name}</Text>
       <TouchableOpacity onPress={() => toggleStatus(item.roll)}>
@@ -54,7 +54,7 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
   return (
     <View style={{ flex: 1 }}>
       <Text>তারিখ: {date}</Text>
-      <FlatList data={students} renderItem={renderStudent} keyExtractor={item => item.roll} />
+      <FlatList data={students} renderItem={renderStudent} keyExtractor={(item, index) => `${item.roll}-${index}`} />
       <Button title="সেভ করুন" onPress={handleSave} />
     </View>
   );
