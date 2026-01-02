@@ -29,14 +29,14 @@ const StudentNameEntryScreen = ({ route, navigation }) => {
   const renderStudent = ({ item }) => (
     <View style={{ flexDirection: 'row', padding: 10 }}>
       <Text>{item.roll} - </Text>
-      <TextInput value={item.name} onChangeText={name => updateName(item.roll, name)} placeholder="নাম লিখুন" />
+      <TextInput value={item.name} onChangeText={name => updateName(item.roll, name)} placeholder="Enter name" />
     </View>
   );
 
   return (
     <View style={{ flex: 1 }}>
       <FlatList data={students} renderItem={renderStudent} keyExtractor={item => item.roll} />
-      <Button title="সেভ করুন" onPress={handleSave} />
+      <Button title="Save" onPress={handleSave} />
     </View>
   );
 };

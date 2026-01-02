@@ -58,49 +58,49 @@ export default function RootNavigator() {
           <Stack.Screen
             name="Setup"
             component={SetupScreen}
-            options={{ headerTitle: 'সেটআপ', headerBackVisible: false }}
+            options={{ headerTitle: 'Setup', headerBackVisible: false }}
           />
         ) : (
           <>
             <Stack.Screen
               name="Home"
               component={HomeScreen}
-              options={{ headerTitle: 'হোম', headerBackVisible: false }}
+              options={{ headerTitle: 'Home', headerBackVisible: false }}
             />
             <Stack.Screen
               name="CreateCourse"
               component={CreateCourseScreen}
-              options={{ headerTitle: 'নতুন কোর্স' }}
+              options={{ headerTitle: 'Create Course' }}
             />
             <Stack.Screen
               name="StudentNameEntry"
               component={StudentNameEntryScreen}
-              options={{ headerTitle: 'শিক্ষার্থী যোগ করুন' }}
+              options={{ headerTitle: 'Add Students' }}
             />
             <Stack.Screen
               name="CourseDetails"
               component={CourseDetailsScreen}
-              options={{ headerTitle: 'কোর্স বিস্তারিত' }}
+              options={{ headerTitle: 'Course Details' }}
             />
             <Stack.Screen
               name="TakeAttendance"
               component={TakeAttendanceScreen}
-              options={{ headerTitle: 'অ্যাটেন্ডেন্স নিন' }}
+              options={{ headerTitle: 'Take Attendance' }}
             />
             <Stack.Screen
               name="AttendanceHistory"
               component={AttendanceHistoryScreen}
-              options={{ headerTitle: 'অ্যাটেন্ডেন্স ইতিহাস' }}
+              options={{ headerTitle: 'Attendance History' }}
             />
             <Stack.Screen
               name="ViewAttendance"
               component={ViewAttendanceScreen}
-              options={{ headerTitle: 'অ্যাটেন্ডেন্স রেকর্ড' }}
+              options={{ headerTitle: 'Attendance Record' }}
             />
             <Stack.Screen
               name="GenerateReport"
               component={GenerateReportScreen}
-              options={{ headerTitle: 'রিপোর্ট তৈরি করুন' }}
+              options={{ headerTitle: 'Generate Report' }}
             />
           </>
         )}

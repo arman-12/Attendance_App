@@ -35,21 +35,21 @@ const CreateCourseScreen = ({ navigation }) => {
 
   return (
     <View style={{ padding: 20 }}>
-      <Text>ডিপার্টমেন্ট:</Text>
+      <Text>Department:</Text>
       <TextInput value={department} onChangeText={setDepartment} />
-      <Text>সেশন:</Text>
+      <Text>Session:</Text>
       <TextInput value={session} onChangeText={setSession} />
-      <Text>সেমিস্টার:</Text>
+      <Text>Semester:</Text>
       <TextInput value={semester} onChangeText={setSemester} />
-      <Text>কোর্স কোড:</Text>
+      <Text>Course Code:</Text>
       <TextInput value={courseCode} onChangeText={setCourseCode} />
-      <Text>কোর্স নাম:</Text>
+      <Text>Course Name:</Text>
       <TextInput value={courseName} onChangeText={setCourseName} />
-      <Text>রোল শুরু:</Text>
+      <Text>Start Roll:</Text>
       <TextInput value={startRoll} onChangeText={setStartRoll} keyboardType="numeric" />
-      <Text>রোল শেষ:</Text>
+      <Text>End Roll:</Text>
       <TextInput value={endRoll} onChangeText={setEndRoll} keyboardType="numeric" />
-      <Button title="কোর্স তৈরি করুন" onPress={handleCreate} />
+      <Button title="Create Course" onPress={handleCreate} />
     </View>
   );
 };

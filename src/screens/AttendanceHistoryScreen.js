@@ -17,7 +17,7 @@ const AttendanceHistoryScreen = ({ route, navigation }) => {
 
   const renderDate = ({ item, index }) => (
     <TouchableOpacity onPress={() => navigation.navigate('ViewAttendance', { courseId, date: item.date })}>
-      <Text style={{ padding: 10, fontSize: 16 }}>{item.date} - দেখুন/এডিট করুন</Text>
+      <Text style={{ padding: 10, fontSize: 16 }}>{item.date} - View/Edit</Text>
     </TouchableOpacity>
   );
 

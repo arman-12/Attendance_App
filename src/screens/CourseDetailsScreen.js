@@ -6,11 +6,11 @@ const CourseDetailsScreen = ({ route, navigation }) => {
   return (
     <View style={{ padding: 20 }}>
       <Text>{course.courseCode} - {course.courseName}</Text>
-      <Text>সেশন: {course.session}, সেমিস্টার: {course.semester}</Text>
-      <Button title="হাজিরা নেয়া" onPress={() => navigation.navigate('TakeAttendance', { courseId: course.id })} />
-      <Button title="হাজিরা হিস্টরি" onPress={() => navigation.navigate('AttendanceHistory', { courseId: course.id })} />
-      <Button title="স্টুডেন্ট নাম এডিট" onPress={() => navigation.navigate('StudentNameEntry', { courseId: course.id })} />
-      <Button title="রিপোর্ট জেনারেট" onPress={() => navigation.navigate('GenerateReport', { courseId: course.id })} />
+      <Text>Session: {course.session}, Semester: {course.semester}</Text>
+      <Button title="Take Attendance" onPress={() => navigation.navigate('TakeAttendance', { courseId: course.id })} />
+      <Button title="Attendance History" onPress={() => navigation.navigate('AttendanceHistory', { courseId: course.id })} />
+      <Button title="Edit Student Names" onPress={() => navigation.navigate('StudentNameEntry', { courseId: course.id })} />
+      <Button title="Generate Report" onPress={() => navigation.navigate('GenerateReport', { courseId: course.id })} />
     </View>
   );
 };

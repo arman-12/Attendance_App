@@ -10,11 +10,11 @@ const SetupScreen = ({ navigation }) => {
 
   const handleSave = async () => {
     if (!teacherName.trim()) {
-      Alert.alert('ত্রুটি', 'টিচারের নাম প্রয়োজন');
+      Alert.alert('Error', 'Teacher name is required');
       return;
     }
     if (!university.trim()) {
-      Alert.alert('ত্রুটি', 'ইউনিভার্সিটির নাম প্রয়োজন');
+      Alert.alert('Error', 'University name is required');
       return;
     }
     
@@ -22,23 +22,23 @@ const SetupScreen = ({ navigation }) => {
       const user = { teacherName, university, faculty, department };
       await saveData('user', user);
       await saveData('setupData', { completed: true });
-      Alert.alert('সফল', 'সেটআপ সম্পন্ন হয়েছে');
+      Alert.alert('Success', 'Setup completed successfully');
     } catch (error) {
-      Alert.alert('ত্রুটি', 'সংরক্ষণ ব্যর্থ: ' + error.message);
+      Alert.alert('Error', 'Save failed: ' + error.message);
     }
   };
 
   return (
     <View style={{ padding: 20 }}>
-      <Text>টিচারের নাম:</Text>
+      <Text>Teacher Name:</Text>
       <TextInput value={teacherName} onChangeText={setTeacherName} />
-      <Text>ইউনিভার্সিটির নাম:</Text>
+      <Text>University Name:</Text>
       <TextInput value={university} onChangeText={setUniversity} />
-      <Text>ফ্যাকাল্টি (অপশনাল):</Text>
+      <Text>Faculty (Optional):</Text>
       <TextInput value={faculty} onChangeText={setFaculty} />
-      <Text>ডিপার্টমেন্ট (অপশনাল):</Text>
+      <Text>Department (Optional):</Text>
       <TextInput value={department} onChangeText={setDepartment} />
-      <Button title="সেভ করুন" onPress={handleSave} />
+      <Button title="Save" onPress={handleSave} />
     </View>
   );
 };

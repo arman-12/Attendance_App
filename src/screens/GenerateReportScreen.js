@@ -20,7 +20,7 @@ const GenerateReportScreen = ({ route }) => {
     load();
   }, [courseId]);
 
-  if (!course || !user) return <Text>লোডিং...</Text>;
+  if (!course || !user) return <Text>Loading...</Text>;
 
   const totalClasses = course.attendanceDates.length;
 
@@ -59,7 +59,7 @@ const GenerateReportScreen = ({ route }) => {
           <p>Instructor: ${user.teacherName}</p>
           <p>Total Classes: ${totalClasses}</p>
           <table border="1">
-            <tr><th>সিরিয়াল</th><th>রোল</th><th>নাম</th><th>উপস্থিত</th><th>অনুপস্থিত</th><th>%</th></tr>
+            <tr><th>Serial</th><th>Roll</th><th>Name</th><th>Present</th><th>Absent</th><th>%</th></tr>
             ${tableRows}
           </table>
         </body>
@@ -82,7 +82,7 @@ const GenerateReportScreen = ({ route }) => {
   return (
     <View style={{ flex: 1, padding: 20 }}>
       <FlatList data={course.students} renderItem={renderStudent} keyExtractor={item => item.roll} />
-      <Button title="PDF তৈরি করে শেয়ার করুন" onPress={generatePDF} />
+      <Button title="Generate and Share PDF" onPress={generatePDF} />
     </View>
   );
 };

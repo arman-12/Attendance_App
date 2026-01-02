@@ -6,7 +6,7 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
   const { courseId } = route.params;
   const [students, setStudents] = useState([]);
   const [attendance, setAttendance] = useState({});
-  const date = new Date().toISOString().split('T')[0]; // আজকের তারিখ
+  const date = new Date().toISOString().split('T')[0]; // Today's date
 
   useEffect(() => {
     const load = async () => {
@@ -53,9 +53,9 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
 
   return (
     <View style={{ flex: 1 }}>
-      <Text>তারিখ: {date}</Text>
+      <Text>Date: {date}</Text>
       <FlatList data={students} renderItem={renderStudent} keyExtractor={(item, index) => `${item.roll}-${index}`} />
-      <Button title="সেভ করুন" onPress={handleSave} />
+      <Button title="Save" onPress={handleSave} />
     </View>
   );
 };

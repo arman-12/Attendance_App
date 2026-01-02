@@ -22,7 +22,7 @@ const ViewAttendanceScreen = ({ route }) => {
   if (!attendanceRecord || !course) {
     return (
       <View style={{ flex: 1, padding: 20, justifyContent: 'center' }}>
-        <Text>ডেটা লোড হচ্ছে...</Text>
+        <Text>Loading data...</Text>
       </View>
     );
   }
@@ -33,7 +33,7 @@ const ViewAttendanceScreen = ({ route }) => {
       <View style={{ flexDirection: 'row', padding: 10, borderBottomWidth: 1 }}>
         <Text style={{ flex: 1 }}>{item.roll} - {student?.name}</Text>
         <Text style={{ color: item.status === 'present' ? 'green' : 'red', fontWeight: 'bold' }}>
-          {item.status === 'present' ? 'উপস্থিত' : 'অনুপস্থিত'}
+          {item.status === 'present' ? 'Present' : 'Absent'}
         </Text>
       </View>
     );
@@ -42,7 +42,7 @@ const ViewAttendanceScreen = ({ route }) => {
   return (
     <View style={{ flex: 1, padding: 20 }}>
       <Text style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 10 }}>
-        তারিখ: {date}
+        Date: {date}
       </Text>
       <FlatList 
         data={attendanceRecord.records} 

@@ -17,8 +17,8 @@ const HomeScreen = ({ navigation }) => {
     <TouchableOpacity onPress={() => navigation.navigate('CourseDetails', { course: item })}>
       <View style={{ padding: 10, borderBottomWidth: 1 }}>
         <Text>{item.courseCode} - {item.courseName}</Text>
-        <Text>সেশন: {item.session}, সেমিস্টার: {item.semester}</Text>
-        <Text>স্টুডেন্ট: {item.endRoll - item.startRoll + 1} জন</Text>
+        <Text>Session: {item.session}, Semester: {item.semester}</Text>
+        <Text>Students: {item.endRoll - item.startRoll + 1}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -26,11 +26,11 @@ const HomeScreen = ({ navigation }) => {
   return (
     <View style={{ flex: 1, padding: 20 }}>
       {courses.length === 0 ? (
-        <Text>এখনো কোনো কোর্স তৈরি করা হয়নি।</Text>
+        <Text>No courses created yet.</Text>
       ) : (
         <FlatList data={courses} renderItem={renderCourse} keyExtractor={item => item.id} />
       )}
-      <Button title="নতুন কোর্স যোগ করুন" onPress={() => navigation.navigate('CreateCourse')} />
+      <Button title="Add New Course" onPress={() => navigation.navigate('CreateCourse')} />
     </View>
   );
 };
