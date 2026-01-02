@@ -21,10 +21,43 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
   }, [courseId]);
 
   const toggleStatus = (roll) => {
+    const currentStatus = attendance[roll];
+    let newStatus = 'present';
+    if (currentStatus === 'present') {
+      newStatus = 'absent';
+    } else if (currentStatus === 'absent') {
+      newStatus = 'sick_leave';
+    }
     setAttendance({
       ...attendance,
-      [roll]: attendance[roll] === 'present' ? 'absent' : 'present',
+      [roll]: newStatus,
     });
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'present':
+        return 'green';
+      case 'absent':
+        return 'red';
+      case 'sick_leave':
+        return 'orange';
+      default:
+        return 'black';
+    }
+  };
+
+  const getStatusText = (status) => {
+    switch (status) {
+      case 'present':
+        return 'Present';
+      case 'absent':
+        return 'Absent';
+      case 'sick_leave':
+        return 'Sick Leave';
+      default:
+        return status;
+    }
   };
 
   const handleSave = async () => {
@@ -41,11 +74,11 @@ const TakeAttendanceScreen = ({ route, navigation }) => {
   };
 
   const renderStudent = ({ item, index }) => (
-    <View style={{ flexDirection: 'row', padding: 10 }}>
-      <Text>{item.roll} - {item.name}</Text>
+    <View style={{ flexDirection: 'row', padding: 10, alignItems: 'center' }}>
+      <Text style={{ flex: 1 }}>{item.roll} - {item.name}</Text>
       <TouchableOpacity onPress={() => toggleStatus(item.roll)}>
-        <Text style={{ color: attendance[item.roll] === 'present' ? 'green' : 'red' }}>
-          {attendance[item.roll] === 'present' ? 'Present' : 'Absent'}
+        <Text style={{ color: getStatusColor(attendance[item.roll]), fontWeight: 'bold', minWidth: 90 }}>
+          {getStatusText(attendance[item.roll])}
         </Text>
       </TouchableOpacity>
     </View>

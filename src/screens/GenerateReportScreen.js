@@ -29,13 +29,18 @@ const GenerateReportScreen = ({ route }) => {
       const record = date.records.find(r => r.roll === student.roll);
       return count + (record?.status === 'present' ? 1 : 0);
     }, 0);
+    const sickLeave = course.attendanceDates.reduce((count, date) => {
+      const record = date.records.find(r => r.roll === student.roll);
+      return count + (record?.status === 'sick_leave' ? 1 : 0);
+    }, 0);
+    const absent = totalClasses - present - sickLeave;
     const percentage = totalClasses > 0 ? ((present / totalClasses) * 100).toFixed(2) : 0;
-    return { present, absent: totalClasses - present, percentage };
+    return { present, absent, sickLeave, percentage };
   };
 
   const generatePDF = async () => {
     const tableRows = course.students.map((student, index) => {
-      const { present, absent, percentage } = calculateAttendance(student);
+      const { present, absent, sickLeave, percentage } = calculateAttendance(student);
       return `
         <tr>
           <td>${index + 1}</td>
@@ -43,6 +48,7 @@ const GenerateReportScreen = ({ route }) => {
           <td>${student.name}</td>
           <td>${present}</td>
           <td>${absent}</td>
+          <td>${sickLeave}</td>
           <td>${percentage}%</td>
         </tr>
       `;
@@ -59,7 +65,7 @@ const GenerateReportScreen = ({ route }) => {
           <p>Instructor: ${user.teacherName}</p>
           <p>Total Classes: ${totalClasses}</p>
           <table border="1">
-            <tr><th>Serial</th><th>Roll</th><th>Name</th><th>Present</th><th>Absent</th><th>%</th></tr>
+            <tr><th>Serial</th><th>Roll</th><th>Name</th><th>Present</th><th>Absent</th><th>Sick Leave</th><th>%</th></tr>
             ${tableRows}
           </table>
         </body>
@@ -71,10 +77,10 @@ const GenerateReportScreen = ({ route }) => {
   };
 
   const renderStudent = ({ item, index }) => {
-    const { present, percentage } = calculateAttendance(item);
+    const { present, sickLeave, percentage } = calculateAttendance(item);
     return (
       <View style={{ flexDirection: 'row', padding: 10 }}>
-        <Text>{index + 1}. {item.roll} - {item.name}: {present}/{totalClasses} ({percentage}%)</Text>
+        <Text>{index + 1}. {item.roll} - {item.name}: {present} Present, {sickLeave} Sick Leave ({percentage}%)</Text>
       </View>
     );
   };

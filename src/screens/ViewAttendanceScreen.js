@@ -29,11 +29,25 @@ const ViewAttendanceScreen = ({ route }) => {
 
   const renderAttendance = ({ item }) => {
     const student = course.students.find(s => s.roll === item.roll);
+    let statusColor = 'black';
+    let statusText = item.status;
+    
+    if (item.status === 'present') {
+      statusColor = 'green';
+      statusText = 'Present';
+    } else if (item.status === 'absent') {
+      statusColor = 'red';
+      statusText = 'Absent';
+    } else if (item.status === 'sick_leave') {
+      statusColor = 'orange';
+      statusText = 'Sick Leave';
+    }
+    
     return (
       <View style={{ flexDirection: 'row', padding: 10, borderBottomWidth: 1 }}>
         <Text style={{ flex: 1 }}>{item.roll} - {student?.name}</Text>
-        <Text style={{ color: item.status === 'present' ? 'green' : 'red', fontWeight: 'bold' }}>
-          {item.status === 'present' ? 'Present' : 'Absent'}
+        <Text style={{ color: statusColor, fontWeight: 'bold' }}>
+          {statusText}
         </Text>
       </View>
     );
